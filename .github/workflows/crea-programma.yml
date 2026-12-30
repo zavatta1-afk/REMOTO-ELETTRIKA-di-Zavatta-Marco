@@ -722,7 +722,12 @@ jobs:
               cp ./target/${{ matrix.job.target }}/release/liblibrustdesk.so ./flutter/android/app/src/main/jniLibs/arm64-v8a/librustdesk.so
               # build flutter
               pushd flutter
-              flutter build apk "--${{ matrix.job.reltype }}" --target-platform android-arm64 --split-per-abi
+              # Maven Central a volte risponde "troppe richieste": si aspetta e si riprova
+              for attesa in 120 300 600 900 0; do
+                flutter build apk "--${{ matrix.job.reltype }}" --target-platform android-arm64 --split-per-abi && break
+                [ "$attesa" = 0 ] && exit 1
+                echo "Nuovo tentativo tra $attesa secondi"; sleep "$attesa"
+              done
               mv build/app/outputs/flutter-apk/app-arm64-v8a-${{ matrix.job.reltype }}.apk ../rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}${{ matrix.job.suffix }}.apk
             ;;
             armv7-linux-androideabi)
