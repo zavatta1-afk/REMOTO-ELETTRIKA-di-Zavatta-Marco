@@ -194,6 +194,29 @@ jobs:
         uses: KyleMayes/install-llvm-action@ebc0426251bc40c7cd31162802432c68818ab8f0
         with:
           version: ${{ env.LLVM_VERSION }}
+      - name: Fornisci unzip se manca
+        shell: bash
+        run: |
+          # flutter-action usa "unzip -q FILE -d CARTELLA", non sempre presente su Windows
+          if ! command -v unzip >/dev/null; then
+            mkdir -p "$RUNNER_TEMP/strumenti"
+            cat > "$RUNNER_TEMP/strumenti/unzip" <<'FINE'
+          #!/usr/bin/env bash
+          set -e
+          file=""; dest="."
+          while [ $# -gt 0 ]; do
+            case "$1" in
+              -d) dest="$2"; shift 2 ;;
+              -*) shift ;;
+              *) file="$1"; shift ;;
+            esac
+          done
+          mkdir -p "$dest"
+          exec 7z x -y -bso0 -bsp0 "$(cygpath -w "$file")" "-o$(cygpath -w "$dest")"
+          FINE
+            chmod +x "$RUNNER_TEMP/strumenti/unzip"
+            echo "$RUNNER_TEMP\\strumenti" >> "$GITHUB_PATH"
+          fi
       - name: Install flutter
         id: flutter
         uses: subosito/flutter-action@2783a3f08e1baf891508463f8c6653c258246225
