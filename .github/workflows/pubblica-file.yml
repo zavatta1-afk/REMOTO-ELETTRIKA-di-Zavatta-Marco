@@ -1,0 +1,35 @@
+# Riunisce in un'unica versione da scaricare i file creati in esecuzioni diverse
+name: Pubblica i file
+on:
+  workflow_dispatch:
+    inputs:
+      esecuzioni:
+        description: Numeri delle esecuzioni (ID), separati da spazio
+        type: string
+        required: true
+permissions:
+  contents: write
+  actions: read
+jobs:
+  pubblica:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      ESECUZIONI: ${{ inputs.esecuzioni }}
+      VERSION: 1.5.5
+      RUSTDESK_COMMIT: c8fcee54fa301850cbe22190e0c2dc38ba4f67bf
+    steps:
+      - name: Raccogli i file
+        run: |
+          mkdir file
+          for id in $ESECUZIONI; do
+            gh run download "$id" --pattern 'risultato-*' --dir "scaricati/$id"
+            find "scaricati/$id" -type f -exec cp {} file/ \;
+          done
+          ls -l file
+      - name: Crea la versione da scaricare
+        run: |
+          gh release create "v${VERSION}-p${GITHUB_RUN_NUMBER}" file/* \
+            --title "REMOTO ELETTRIKA ${VERSION}" \
+            --notes "Versione modificata di RustDesk ${VERSION}, licenza AGPL-3.0. Codice: https://github.com/rustdesk/rustdesk/tree/${RUSTDESK_COMMIT} con le modifiche contenute in questo progetto."
