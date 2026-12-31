@@ -36,8 +36,8 @@ Il repository pubblico serve anche a rispettare la licenza: chi riceve il progra
 
 ## 4. Installa
 
-- **Windows**: apri `REMOTO-ELETTRIKA-Windows.exe`. Funziona subito; per l'accesso senza nessuno davanti premi *Installa*. Senza un certificato di firma, Windows mostra un avviso e l'antivirus può segnalarlo.
-- **Mac**: trascina l'app in Applicazioni. Al primo avvio va autorizzata in *Impostazioni > Privacy e sicurezza*, poi servono i permessi *Registrazione schermo* e *Accessibilità*.
+- **Windows**: apri `REMOTO-ELETTRIKA-Windows.exe`. All'avvio Windows chiede una volta il consenso: con "Sì" si controllano anche le finestre da amministratore. Funziona subito; per l'accesso senza nessuno davanti premi *Installa*. Senza un certificato di firma, Windows mostra un avviso e l'antivirus può segnalarlo.
+- **Mac**: trascina l'app in Applicazioni. Al primo avvio va autorizzata in *Impostazioni > Privacy e sicurezza*, poi servono i permessi *Registrazione schermo* e *Accessibilità*. Una guida apre da sola le pagine giuste e va avanti quando il permesso è attivo; macOS richiede comunque la conferma della persona.
 - **Android**: apri l'APK e autorizza l'installazione. Senza una tua chiave di firma, per aggiornare dovrai prima disinstallare la versione precedente.
 - **iPhone e iPad**: possono controllare altri dispositivi, ma iOS non permette di essere controllato. Installare la versione con il tuo nome richiede un account Apple Developer a pagamento. In alternativa usa l'app RustDesk dell'App Store e inserisci lo stesso server e la stessa chiave nelle impostazioni di rete.
 

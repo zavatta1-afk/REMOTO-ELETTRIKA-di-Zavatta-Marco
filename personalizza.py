@@ -111,6 +111,15 @@ def windows():
            ('OriginalFilename = "rustdesk.exe"', f'OriginalFilename = "{NOME_TECNICO}.exe"', 1),
            ('FileDescription = "RustDesk Remote Desktop"', f'FileDescription = "{NOME}"', 1))
 
+    # Un solo "Si'" all'avvio e si controllano anche le finestre da amministratore.
+    # "highestAvailable": chi non e' amministratore apre comunque il programma.
+    cambia("res/manifest.xml",
+           ('  <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">',
+            '  <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3"><security><requestedPrivileges>'
+            '<requestedExecutionLevel level="highestAvailable" uiAccess="false"/>'
+            '</requestedPrivileges></security></trustInfo>\n'
+            '  <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">', 1))
+
 
 def android():
     base = "flutter/android/app/"
@@ -149,6 +158,31 @@ def apple():
     cambia("build.py",
            ("./build/macos/Build/Products/Release/RustDesk.app/Contents/MacOS/",
             f"./build/macos/Build/Products/Release/{NOME_TECNICO}.app/Contents/MacOS/", 1))
+
+
+def guida_permessi():
+    """Mac: guida che apre da sola le pagine dei permessi."""
+    dest = SRC / "flutter/lib/desktop/widgets"
+    for f in ("assistente_permessi.dart", "mostra_assistente.dart"):
+        t = (QUI / "codice" / f).read_text(encoding="utf-8").replace("@ID_APP@", ID_APP)
+        (dest / f).write_text(t, encoding="utf-8")
+    cambia("flutter/lib/desktop/pages/desktop_home_page.dart",
+           ("import '../widgets/button.dart';",
+            "import '../widgets/button.dart';\nimport '../widgets/mostra_assistente.dart';", 1),
+           ("    _updateTimer = periodic_immediate(const Duration(seconds: 1), () async {",
+            "    WidgetsBinding.instance\n"
+            "        .addPostFrameCallback((_) => mostraAssistentePermessi(context));\n"
+            "    _updateTimer = periodic_immediate(const Duration(seconds: 1), () async {", 1),
+           ("          bind.mainIsCanScreenRecording(prompt: true);",
+            "          watchIsCanScreenRecording = true;\n"
+            "          return mostraAssistentePermessi(context, forza: true);", 1),
+           ("          bind.mainIsProcessTrusted(prompt: true);",
+            "          watchIsProcessTrust = true;\n"
+            "          return mostraAssistentePermessi(context, forza: true);", 1),
+           # Serve solo a chi controlla altri computer: al cliente non va chiesto
+           ("} else if (!bind.mainIsCanInputMonitoring(prompt: false)) {",
+            "} else if (gFFI.userModel.isLogin &&\n"
+            "          !bind.mainIsCanInputMonitoring(prompt: false)) {", 1))
 
 
 # ---------------------------------------------------------------- icone
@@ -239,6 +273,7 @@ if __name__ == "__main__":
     windows()
     android()
     apple()
+    guida_permessi()
     icone()
     print(f"{NOME}: personalizzazione completata")
     print("Server:", conf["server"] or "nessuno indicato, si usa quello pubblico di RustDesk")

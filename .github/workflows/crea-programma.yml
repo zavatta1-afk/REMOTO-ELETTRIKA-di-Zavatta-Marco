@@ -14,7 +14,7 @@ on:
       android:
         description: Android
         type: boolean
-        default: true
+        default: false
       iphone:
         description: iPhone (serve account Apple Developer)
         type: boolean
@@ -522,7 +522,7 @@ jobs:
           codesign --verify --deep --strict "./flutter/build/macos/Build/Products/Release/REMOTO-ELETTRIKA.app"
           CREATE_DMG="$(readlink -f "$(command -v create-dmg)")"
           sed -i -e 's/MAXIMUM_UNMOUNTING_ATTEMPTS=3/MAXIMUM_UNMOUNTING_ATTEMPTS=7/' "$CREATE_DMG"
-          create-dmg --icon "REMOTO-ELETTRIKA.app" 200 190 --hide-extension "REMOTO-ELETTRIKA.app" --window-size 800 400 --app-drop-link 600 185 "REMOTO-ELETTRIKA-Mac-${{ matrix.job.nome }}.dmg" "./flutter/build/macos/Build/Products/Release/REMOTO-ELETTRIKA.app"
+          create-dmg --icon "REMOTO-ELETTRIKA.app" 200 190 --hide-extension "REMOTO-ELETTRIKA.app" --window-size 800 400 --app-drop-link 600 185 --add-file LEGGIMI.txt _elettrika/codice/LEGGIMI.txt 400 330 "REMOTO-ELETTRIKA-Mac-${{ matrix.job.nome }}.dmg" "./flutter/build/macos/Build/Products/Release/REMOTO-ELETTRIKA.app"
       - name: Salva il risultato
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:

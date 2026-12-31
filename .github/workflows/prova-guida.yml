@@ -1,0 +1,37 @@
+name: Prova la guida ai permessi
+on:
+  push:
+    branches: ['prova-*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  prova:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        flutter: ['3.24.5', '3.44.9']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@2783a3f08e1baf891508463f8c6653c258246225
+        with:
+          channel: stable
+          flutter-version: ${{ matrix.flutter }}
+      - run: |
+          flutter create --platforms=macos prova_app --project-name prova
+          cd prova_app
+          rm -rf test/* lib/*; mkdir -p assets
+          cp ../codice/assistente_permessi.dart lib/
+          cp ../prova/assistente_test.dart test/
+          cp ../logo/icona.png assets/icon.png
+          sed -i 's/^flutter:$/flutter:\n  assets:\n    - assets\/icon.png/' pubspec.yaml
+          flutter analyze --no-fatal-infos lib
+          flutter test --update-goldens
+      - if: matrix.flutter == '3.44.9' && github.ref_name != 'main'
+        run: |
+          mkdir -p prova/foto && cp prova_app/test/foto/*.png prova/foto/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prova/foto
+          git diff --cached --quiet || { git commit -qm "Immagini della guida [skip ci]"; git push; }
