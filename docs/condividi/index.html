@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>REMOTO ELETTRIKA - Condividi</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#10243e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ELETTRIKA">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="../icona.png">
+<link rel="icon" href="../icona.png">
+<link rel="manifest" href="app.webmanifest">
+<style>
+*{box-sizing:border-box}
+html{background:#10243e}
+body{margin:0;min-height:100dvh;font:17px/1.45 system-ui,-apple-system,sans-serif;color:#fff;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));max-width:480px;margin:auto}
+img{display:block;width:230px;height:auto;margin:0 0 18px -4px}
+h1{font-size:23px;line-height:1.25;margin:0 0 14px}
+label{display:block;font-size:15px;color:#c6d3e3;margin-bottom:6px}
+textarea{width:100%;height:190px;padding:12px;border:0;border-radius:10px;font:inherit;font-size:16px;color:#1b2736;background:#fff;resize:vertical}
+button,a.p{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:10px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;touch-action:manipulation}
+#condividi{background:#ffb400;color:#10243e;font-size:19px;min-height:58px;margin:14px 0 12px}
+.r{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.r>*{background:#213a5a;color:#fff}
+.q{background:none;color:#c6d3e3;font-weight:400;min-height:44px;margin-top:8px;text-decoration:underline}
+:focus-visible{outline:3px solid #8ab4ff;outline-offset:2px}
+#stato{min-height:24px;text-align:center;margin:10px 0 0;color:#ffd466}
+</style>
+</head>
+<body>
+<img src="../logo.png" width="720" height="240" alt="REMOTO ELETTRIKA di Zavatta Marco">
+<h1>Manda il link al cliente</h1>
+<label for="testo">Messaggio (puoi modificarlo)</label>
+<textarea id="testo"></textarea>
+<button id="condividi">Condividi</button>
+<div class="r">
+<a class="p" id="wa">WhatsApp</a>
+<a class="p" id="tg">Telegram</a>
+<a class="p" id="em">Email</a>
+<button id="copia">Copia</button>
+</div>
+<button class="q" id="reset">Rimetti il messaggio originale</button>
+<p id="stato" role="status"></p>
+<script>
+(function(){
+  var LINK='https://zavatta1-afk.github.io/REMOTO-ELETTRIKA-di-Zavatta-Marco/';
+  var BASE='Ciao, per l\'assistenza apri questa pagina dal computer e scarica il programma:\n'+LINK+'\nPoi mandami l\'ID e la password che vedi. Marco';
+  function q(i){return document.getElementById(i)}
+  var t=q('testo'),c=encodeURIComponent,K='elettrika-messaggio',timer;
+  function salvato(){try{return localStorage.getItem(K)}catch(e){return null}}
+  function dici(s){q('stato').textContent=s;clearTimeout(timer);timer=setTimeout(function(){q('stato').textContent=''},3000)}
+  function agg(){
+    var m=t.value;
+    q('wa').href='https://wa.me/?text='+c(m);
+    // Telegram mette il link da solo in cima: lo si toglie dal testo per non ripeterlo
+    q('tg').href='https://t.me/share/url?url='+c(LINK)+'&text='+c(m.replace(LINK,'').replace(/\n{2,}/g,'\n').trim());
+    q('em').href='mailto:?subject='+c('Assistenza a distanza - REMOTO ELETTRIKA')+'&body='+c(m.replace(/\n/g,'\r\n'));
+  }
+  t.value=salvato()||BASE;agg();
+  t.addEventListener('input',function(){agg();try{localStorage.setItem(K,t.value)}catch(e){}});
+  q('reset').onclick=function(){t.value=BASE;agg();try{localStorage.removeItem(K)}catch(e){}};
+  q('copia').onclick=function(){
+    function vecchio(){t.focus();t.select();dici(document.execCommand('copy')?'Messaggio copiato':'Tieni premuto sul testo per copiarlo')}
+    if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(function(){dici('Messaggio copiato')},vecchio);else vecchio();
+  };
+  if(navigator.share)q('condividi').onclick=function(){navigator.share({text:t.value}).catch(function(e){if(e.name!=='AbortError')dici('Usa uno dei pulsanti qui sotto')})};
+  else q('condividi').style.display='none';
+})();
+</script>
+</body>
+</html>
