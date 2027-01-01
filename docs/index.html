@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REMOTO ELETTRIKA - Scarica il programma</title>
+<meta name="description" content="Assistenza a distanza di Zavatta Marco: scarica il programma per Windows o Mac.">
+<link rel="icon" href="icona.png">
+<link rel="apple-touch-icon" href="icona.png">
+<style>
+:root{--blu:#10243e;--ambra:#ffb400;--testo:#1b2736;--tenue:#56657a;--linea:#d5dce5}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--testo);background:#fff}
+header{background:var(--blu);color:#fff;padding:32px 20px 36px}
+.c{max-width:760px;margin:0 auto}
+header img{display:block;width:min(330px,82vw);height:auto;margin-left:-6px}
+h1{font-size:clamp(25px,5vw,34px);line-height:1.2;margin:22px 0 8px;text-wrap:balance}
+header p{margin:0;color:#d3deeb}
+main{padding:30px 20px 20px}
+.b{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;margin-bottom:12px;border:2px solid var(--linea);border-radius:10px;color:var(--testo);text-decoration:none}
+.b b{display:block;font-size:20px;line-height:1.3}
+.b small{font-size:15px;color:var(--tenue)}
+.b i{font-style:normal;font-weight:700;white-space:nowrap;color:var(--blu)}
+.b:hover{border-color:var(--blu)}
+.b.tuo{background:var(--ambra);border-color:var(--ambra)}
+.b.tuo small{color:#3b2c00}
+a:focus-visible,summary:focus-visible{outline:3px solid #2f6fed;outline-offset:3px}
+.nota{color:var(--tenue);font-size:16px;margin:4px 0 0}
+h2{font-size:22px;margin:38px 0 10px}
+details{border-top:1px solid var(--linea)}
+details:last-of-type{border-bottom:1px solid var(--linea)}
+summary{cursor:pointer;padding:14px 0;font-weight:700}
+ol{margin:0 0 18px;padding-left:24px}
+li{margin-bottom:8px}
+.avviso{margin-top:34px;padding:16px 18px;background:#fff6dd;border-radius:10px}
+footer{padding:10px 20px 40px;font-size:14px;color:var(--tenue)}
+footer a{color:inherit}
+@media(max-width:480px){.b{padding:16px}.b i{font-size:15px}}
+</style>
+</head>
+<body>
+<header><div class="c">
+<img src="logo.png" width="720" height="240" alt="REMOTO ELETTRIKA di Zavatta Marco">
+<h1>Scarica il programma per l'assistenza</h1>
+<p id="guida">Scegli il tuo computer.</p>
+</div></header>
+<main><div class="c">
+<a class="b" id="win" href="https://github.com/zavatta1-afk/REMOTO-ELETTRIKA-di-Zavatta-Marco/releases/latest/download/REMOTO-ELETTRIKA-Windows.exe"><span><b>Windows</b><small>Windows 10 e 11</small></span><i>Scarica</i></a>
+<a class="b" id="arm" href="https://github.com/zavatta1-afk/REMOTO-ELETTRIKA-di-Zavatta-Marco/releases/latest/download/REMOTO-ELETTRIKA-Mac-Apple-Silicon.dmg"><span><b>Mac con chip Apple</b><small>M1, M2, M3 e successivi</small></span><i>Scarica</i></a>
+<a class="b" id="intel" href="https://github.com/zavatta1-afk/REMOTO-ELETTRIKA-di-Zavatta-Marco/releases/latest/download/REMOTO-ELETTRIKA-Mac-Intel.dmg"><span><b>Mac con processore Intel</b><small>In genere fino al 2020</small></span><i>Scarica</i></a>
+<p class="nota">Non sai quale Mac hai? Menu Apple in alto a sinistra, poi <b>Informazioni su questo Mac</b>: leggi la voce Chip o Processore.</p>
+
+<h2>Dopo aver scaricato</h2>
+<details id="dwin"><summary>Su Windows</summary><ol>
+<li>Apri il file scaricato.</li>
+<li>Se compare un avviso blu, premi <b>Ulteriori informazioni</b> e poi <b>Esegui comunque</b>.</li>
+<li>Alla richiesta di Windows premi <b>Sì</b>.</li>
+<li>Comunica a Marco l'ID e la password che vedi.</li>
+</ol></details>
+<details id="dmac"><summary>Su Mac</summary><ol>
+<li>Apri il file scaricato e trascina <b>REMOTO-ELETTRIKA</b> su <b>Applicazioni</b>.</li>
+<li>Apri il programma da Applicazioni.</li>
+<li>Se il Mac lo blocca: <b>Impostazioni di Sistema &gt; Privacy e sicurezza</b>, scorri in basso e premi <b>Apri comunque</b>.</li>
+<li>Segui la guida che compare per dare i due permessi.</li>
+<li>Comunica a Marco l'ID e la password che vedi.</li>
+</ol></details>
+
+<p class="avviso"><b>Usa il programma solo se hai contattato tu Marco.</b> Chi riceve ID e password può vedere e usare il tuo computer. Quando l'assistenza è finita, chiudi il programma.</p>
+</div></main>
+<footer><div class="c">Versione modificata di RustDesk, licenza AGPL-3.0. <a href="https://github.com/zavatta1-afk/REMOTO-ELETTRIKA-di-Zavatta-Marco">Codice sorgente</a></div></footer>
+<script>
+(function(){
+  var u=navigator.userAgent,tel=/Android|iPhone|iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1),g=document.getElementById('guida');
+  function q(id){return document.getElementById(id)}
+  if(tel)g.textContent='Apri questa pagina dal computer su cui ti serve assistenza.';
+  else if(/Windows/.test(u)){q('win').classList.add('tuo');q('dwin').open=true;g.textContent='Stai usando Windows: premi il pulsante giallo.'}
+  else if(/Macintosh/.test(u)){q('arm').classList.add('tuo');q('intel').classList.add('tuo');q('dmac').open=true;g.textContent='Stai usando un Mac: scegli quello giusto tra i due pulsanti gialli.'}
+})();
+</script>
+</body>
+</html>
